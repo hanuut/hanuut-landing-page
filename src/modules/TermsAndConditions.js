@@ -39,12 +39,18 @@ const TermsAndConditions = () => {
       {/* 3. Services */}
       <Section>
         <SectionTitle>{t("legal.terms_sec3_title")}</SectionTitle>
-        
-        <SubTitle>{t("legal.terms_sec3_1_title")}</SubTitle>
-        <Text>{t("legal.terms_sec3_1_text")}</Text>
+        {!siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+          <Text>{t("legal.terms_sec3_text")}</Text>
+        )}
+        {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+          <>
+            <SubTitle>{t("legal.terms_sec3_1_title")}</SubTitle>
+            <Text>{t("legal.terms_sec3_1_text")}</Text>
 
-        <SubTitle>{t("legal.terms_sec3_2_title")}</SubTitle>
-        <Text>{t("legal.terms_sec3_2_text")}</Text>
+            <SubTitle>{t("legal.terms_sec3_2_title")}</SubTitle>
+            <Text>{t("legal.terms_sec3_2_text")}</Text>
+          </>
+        )}
       </Section>
 
       {/* 4. Ordering */}
@@ -52,8 +58,12 @@ const TermsAndConditions = () => {
         <SectionTitle>{t("legal.terms_sec4_title")}</SectionTitle>
         <Text>{t("legal.terms_sec4_text")}</Text>
         
-        <SubTitle>{t("legal.terms_sec4_sub_title")}</SubTitle>
-        <Text>{t("legal.terms_sec4_sub_text")}</Text>
+        {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+          <>
+            <SubTitle>{t("legal.terms_sec4_sub_title")}</SubTitle>
+            <Text>{t("legal.terms_sec4_sub_text")}</Text>
+          </>
+        )}
       </Section>
 
       {/* 5. Obligations */}

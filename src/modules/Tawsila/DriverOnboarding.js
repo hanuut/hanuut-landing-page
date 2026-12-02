@@ -528,7 +528,7 @@ const DriverOnboarding = () => {
           "abrid_hero_sub",
           "Renseignez votre candidature pour coordonner des missions contre récompense avec Abrid."
         )}
-        url="https://hanuut.com/abridh/drive"
+        url="https://abridh.hanuut.com/abridh/drive"
       />
 
       <WizardContainer $isArabic={isArabic}>

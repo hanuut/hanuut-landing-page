@@ -708,7 +708,7 @@ const TawsilaLanding = () => {
           <HeroTitle>
             {t("abrid_hero_title_prefix", "Votre mobilité au quotidien, ")}
             <span>
-              {t("abrid_hero_title_highlight",               "avec votre réseau.")}
+              {t("abrid_hero_title_highlight", "avec votre réseau.")}
             </span>
           </HeroTitle>
 

@@ -21,6 +21,8 @@ import logoAr from "../assets/logo_ar.webp";
 import logoEn from "../assets/logo_en.webp";
 import abridWordmarkLight from "../assets/brand/abrid-wordmark-small-light.png";
 import abridWordmarkDark from "../assets/brand/abrid-wordmark-small-dark.png";
+import abridRoadALight from "../assets/brand/abrid-road-a-light.png";
+import abridRoadADark from "../assets/brand/abrid-road-a-dark.png";
 import * as siteScope from "../config/siteScope";
 
 // --- TOP NAVBAR CONTAINER (FROSTED GLASS) ---
@@ -450,8 +452,17 @@ const Navbar = () => {
                 to={!siteScope.ENABLE_LEGACY_ECOSYSTEM ? "/" : "/abridh"}
                 $isDark={isDarkBackground}
               >
-                <img src={abridLogo} alt="Abrid Logo" />
-                <span>{isArabic ? "أبريذ" : "Abrid"}</span>
+                {isArabic ? (
+                  <>
+                    <img
+                      src={isDarkBackground ? abridRoadADark : abridRoadALight}
+                      alt="Abrid Logo"
+                    />
+                    <span>أبريذ</span>
+                  </>
+                ) : (
+                  <img src={abridLogo} alt="Abrid" />
+                )}
               </AbridBrandLink>
             ) : (
               <Link to="/">

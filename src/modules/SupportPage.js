@@ -256,7 +256,7 @@ const SupportPage = () => {
 
   return (
     <PageWrapper $isArabic={isArabic}>
-      <Seo title={`${t("support_title")} | Abrid`} description={t("support_subtitle")} url="https://hanuut.com/support" />
+      <Seo title={`${t("support_title")} | Abrid`} description={t("support_subtitle")} url="https://abridh.hanuut.com/support" />
 
       <Container
         initial={{ opacity: 0, y: 30 }}

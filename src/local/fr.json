@@ -804,7 +804,7 @@
     "terms_abridh_title": "8. Réseau de Mobilité Abrid (Phase Expérimentale)",
     "terms_abridh_text": "Abrid est strictement une plateforme numérique de coordination de missions contre récompense. Abrid n’est ni transporteur, ni opérateur de transport, ni plateforme de taxi ou VTC. Les passagers et capitaines agissent indépendamment. Abrid fournit uniquement un outil technique de coordination; il n’existe aucune promesse de conformité ni engagement de résultat.",
     "terms_seo_description": "Conditions d'Abrid / Abridh, plateforme digitale de coordination exploitée par SARL Hanuut Express.",
-    "terms_sec3_text": "Une mission débute après accord sur son périmètre et sa récompense. Dans le MVP, le règlement de la récompense se fait directement en espèces entre les parties. La commission de lancement est de 0 %."
+    "terms_sec3_text": "Une mission débute après accord sur son périmètre et sa récompense. Actuellement, le règlement de la récompense se fait directement en espèces entre les parties. La commission de lancement est de 0 %."
   },
   "footer": {
     "col_about": "Hanuut Express",
@@ -1553,7 +1553,7 @@
   "delete_account_error": "Nous n’avons pas pu envoyer la demande. Réessayez ou contactez contact@hanuut.com.",
   "delete_account_validation": "Veuillez saisir votre nom complet et votre téléphone, puis choisir une option de suppression.",
   "delete_account_disclosure_title": "Information de suppression des données Google Play",
-  "delete_account_disclosure_data": "Les données supprimées comprennent le profil du compte, le téléphone et l’e-mail, les préférences de trajets, les messages, les historiques de mission et les documents KYC des capitaines selon DEC-024.",
+  "delete_account_disclosure_data": "Les données supprimées comprennent le profil du compte, le téléphone et l’e-mail, les préférences de trajets, les messages, les historiques de mission et les documents KYC des capitaines soumis pour la vérification d'identité et de véhicule du Capitaine.",
   "delete_account_disclosure_retention": "Des journaux comptables, antifraude ou légalement requis peuvent être conservés uniquement lorsqu’ils sont obligatoires. Contact : contact@hanuut.com.",
   "pillar_4_title": "Support humain local",
   "pillar_4_desc": "Assistance locale pour les questions liées aux comptes et à la coordination des missions."

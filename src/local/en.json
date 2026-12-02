@@ -802,7 +802,7 @@
     "terms_abridh_title": "8. Abrid Mobility Network (Experimental Phase)",
     "terms_abridh_text": "Abrid is strictly a digital coordination platform for mission execution for recompense. We are not a carrier, transport operator, taxi service or ride-hailing operator. Users act independently. Abrid provides coordination technology only, with no compliance or outcome commitment.",
     "terms_seo_description": "Terms for Abrid / Abridh, a digital coordination platform operated by SARL Hanuut Express.",
-    "terms_sec3_text": "A mission starts only when both parties agree to its scope and recompense. In the MVP, recompense is settled directly in cash between the parties. Abrid applies 0% launch commission."
+    "terms_sec3_text": "A mission starts only when both parties agree to its scope and recompense. Currently, recompense is settled directly in cash between the parties. Abrid applies 0% launch commission."
   },
   "footer": {
     "col_about": "Hanuut Express",
@@ -1510,7 +1510,7 @@
   "delete_account_error": "We could not submit the request. Please try again or contact contact@hanuut.com.",
   "delete_account_validation": "Please enter your full name and phone number, and select one deletion option.",
   "delete_account_disclosure_title": "Google Play data deletion disclosure",
-  "delete_account_disclosure_data": "Deleted data includes your account profile, phone number and email, ride preferences, chat data and Abrid trip records, and Captain KYC verification documents under DEC-024.",
+  "delete_account_disclosure_data": "Deleted data includes your account profile, phone number and email, ride preferences, chat data and Abrid trip records, and Captain KYC verification documents submitted for Captain identity and vehicle verification.",
   "delete_account_disclosure_retention": "Minimal accounting, fraud-prevention or other legally required logs may be retained only as required. Contact: contact@hanuut.com.",
   "pillar_4_title": "Local Human Support",
   "pillar_4_desc": "Local assistance for account and mission coordination questions."

@@ -94,7 +94,7 @@ const PrivacyPolicy = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              {t("privacy_policy.sec6_google")}
+              {t("privacy_policy.sec5_google")}
             </ExternalLink>
           </li>
           <li>
@@ -103,7 +103,7 @@ const PrivacyPolicy = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              {t("privacy_policy.sec6_apple")}
+              {t("privacy_policy.sec5_apple")}
             </ExternalLink>
           </li>
         </ul>
