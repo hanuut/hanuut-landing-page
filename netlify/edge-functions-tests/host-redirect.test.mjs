@@ -7,7 +7,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const testDir = dirname(fileURLToPath(import.meta.url));
-const moduleUrl = pathToFileURL(resolve(testDir, "host-redirect.js"));
+const moduleUrl = pathToFileURL(resolve(testDir, "../../netlify/edge-functions/host-redirect.js"));
 
 const loadEvaluateHostRedirect = async () => {
   try {
