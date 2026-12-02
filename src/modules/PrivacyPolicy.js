@@ -46,7 +46,11 @@ const PrivacyPolicy = () => {
       title={t("privacy_policy.title")} 
       lastUpdated={t("privacy_policy.last_updated")}
     >
-      <Seo title={`${t("privacy_policy.title")} | Hanuut`} description="Hanuut Express Privacy Policy and Data Protection." url="https://hanuut.com/privacy" />
+      <Seo
+        title={`${t("privacy_policy.title")} | Abrid / Abridh`}
+        description={t("privacy_policy.seo_description")}
+        url="https://hanuut.com/privacy"
+      />
       {/* Account Deletion Link */}
       <DeleteAccountBox>
         {t("privacy_policy.delete_account_pre")}
@@ -55,27 +59,16 @@ const PrivacyPolicy = () => {
         </InlineLink>
       </DeleteAccountBox>
 
-      {/* 1. Introduction */}
+      {/* 1. Controller Identity */}
       <Section>
         <SectionTitle>{t("privacy_policy.sec1_title")}</SectionTitle>
         <Text>{t("privacy_policy.sec1_text")}</Text>
       </Section>
 
-      {/* 2. Roles & Data Collection */}
+      {/* 2. Data Collection */}
       <Section>
         <SectionTitle>{t("privacy_policy.sec2_title")}</SectionTitle>
-        
-        <SubTitle>{t("privacy_policy.sec2_merchant_title")}</SubTitle>
-        <Text>{t("privacy_policy.sec2_merchant_text")}</Text>
-
-        <SubTitle>{t("privacy_policy.sec2_worker_title")}</SubTitle>
-        <Text>{t("privacy_policy.sec2_worker_text")}</Text>
-
-        <SubTitle>{t("privacy_policy.sec2_driver_title")}</SubTitle>
-        <Text>{t("privacy_policy.sec2_driver_text")}</Text>
-
-        <SubTitle>{t("privacy_policy.sec2_customer_title")}</SubTitle>
-        <Text>{t("privacy_policy.sec2_customer_text")}</Text>
+        <Text>{t("privacy_policy.sec2_text")}</Text>
       </Section>
 
       {/* 3. Data Usage */}
@@ -90,16 +83,10 @@ const PrivacyPolicy = () => {
         <Text>{t("privacy_policy.sec4_text")}</Text>
       </Section>
 
-      {/* 5. Security & Rooting (Mandatory Compliance Text) */}
+      {/* 5. Third-Party Services & Hosting */}
       <Section>
         <SectionTitle>{t("privacy_policy.sec5_title")}</SectionTitle>
         <Text>{t("privacy_policy.sec5_text")}</Text>
-      </Section>
-
-      {/* 6. Third Party Services (Restored Links) */}
-      <Section>
-        <SectionTitle>{t("privacy_policy.sec6_title")}</SectionTitle>
-        <Text>{t("privacy_policy.sec6_text")}</Text>
         <ul style={{ listStylePosition: 'inside', margin: '10px 0' }}>
           <li>
             <ExternalLink 
@@ -107,7 +94,7 @@ const PrivacyPolicy = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              {t("privacy_policy.sec6_google")}
+              {t("privacy_policy.sec5_google")}
             </ExternalLink>
           </li>
           <li>
@@ -116,28 +103,22 @@ const PrivacyPolicy = () => {
               target="_blank" 
               rel="noopener noreferrer"
             >
-              {t("privacy_policy.sec6_apple")}
+              {t("privacy_policy.sec5_apple")}
             </ExternalLink>
           </li>
         </ul>
       </Section>
 
-      {/* 7. Sharing & Hosting */}
+      {/* 6. Retention and Deletion */}
+      <Section>
+        <SectionTitle>{t("privacy_policy.sec6_title")}</SectionTitle>
+        <Text>{t("privacy_policy.sec6_text")}</Text>
+      </Section>
+
+      {/* 7. Law 18-07 rights */}
       <Section>
         <SectionTitle>{t("privacy_policy.sec7_title")}</SectionTitle>
         <Text>{t("privacy_policy.sec7_text")}</Text>
-      </Section>
-
-      {/* 8. Retention */}
-      <Section>
-        <SectionTitle>{t("privacy_policy.sec8_title")}</SectionTitle>
-        <Text>{t("privacy_policy.sec8_text")}</Text>
-      </Section>
-
-      {/* 9. Rights (Law 18-07) */}
-      <Section>
-        <SectionTitle>{t("privacy_policy.sec9_title")}</SectionTitle>
-        <Text>{t("privacy_policy.sec9_text")}</Text>
       </Section>
 
       {/* 10. Contact */}
@@ -145,7 +126,7 @@ const PrivacyPolicy = () => {
         <SubTitle>{t("privacy_policy.contact_title")}</SubTitle>
         <Text>
           {t("privacy_policy.contact_text")} <br/>
-          <strong>contact.hanuut@gmail.com</strong>
+          <strong>contact@hanuut.com</strong>
         </Text>
       </ContactBox>
     </LegalPageLayout>

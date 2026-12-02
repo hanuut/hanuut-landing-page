@@ -17,7 +17,7 @@ import {
 
 import TawsilaLayout from "./components/TawsilaLayout";
 import Seo from "../../components/Seo";
-import abridLogoGraphic from "../../assets/abridh_logo.webp";
+import abridLogoGraphic from "../../assets/brand/abrid-road-a-1024.png";
 
 // --- 1. LIGHT GALAXY CANVAS ---
 const CanvasWrapper = styled.canvas`
@@ -675,13 +675,13 @@ const TawsilaLanding = () => {
       <Seo
         title={t(
           "seo_abrid_title",
-          "Abrid | Mobilité Quotidienne en Toute Sérénité"
+          "Abrid | Abridh | Mobilité Quotidienne"
         )}
         description={t(
           "seo_abrid_desc",
-          "Déplacements fiables et opportunités de conduite indépendantes en Algérie."
+          "Coordination de missions contre récompense en Algérie."
         )}
-        url="https://hanuut.com/abridh"
+        url="https://abridh.hanuut.com"
       />
 
       {/* --- HERO WITH LIGHT PARTICLES & GLASS WATERMARK --- */}
@@ -702,27 +702,27 @@ const TawsilaLanding = () => {
         >
           <LaunchBadge>
             <span className="dot" />
-            <span>Abridh Mobility Network</span>
+            <span>Abrid Mobility Network</span>
           </LaunchBadge>
 
           <HeroTitle>
             {t("abrid_hero_title_prefix", "Votre mobilité au quotidien, ")}
             <span>
-              {t("abrid_hero_title_highlight", "en toute confiance.")}
+              {t("abrid_hero_title_highlight", "avec votre réseau.")}
             </span>
           </HeroTitle>
 
           <HeroSubtitle>
             {t(
               "abrid_hero_sub",
-              "Un réseau de mobilité humaine et transparente qui valorise le travail des capitaines et assure le confort des passagers."
+              "Une plateforme digitale pour coordonner des missions contre récompense avec des passagers et des Capitaines indépendants."
             )}
           </HeroSubtitle>
 
           {/* Semantic CTAs: Distinct Passenger Download vs Captain Onboarding */}
           <CtaRow>
             <CaptainPillBtn onClick={() => navigate("/abridh/drive")}>
-              <span>{t("abrid_btn_captain", "Devenir Capitaine Abridh")}</span>
+              <span>{t("abrid_btn_captain", "Devenir Capitaine Abrid")}</span>
               {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
             </CaptainPillBtn>
 
@@ -775,7 +775,7 @@ const TawsilaLanding = () => {
             <h3>
               {t(
                 "persona_captain_title",
-                "Une opportunité claire, locale et flexible"
+                "Une opportunité locale, indépendante et flexible"
               )}
             </h3>
             <p>{t("persona_captain_desc")}</p>
@@ -830,8 +830,8 @@ const TawsilaLanding = () => {
               <div className="icon">
                 <FaHeadset />
               </div>
-              <h4>{t("pillar_3_title", "Support local")}</h4>
-              <p>{t("pillar_3_desc")}</p>
+              <h4>{t("pillar_4_title", "Support local")}</h4>
+              <p>{t("pillar_4_desc")}</p>
             </OfferCard>
           </OfferGrid>
         </div>
@@ -883,8 +883,8 @@ const TawsilaLanding = () => {
             </h3>
             <p>
               {isArabic
-                ? "تكنولوجيا ملاحية ذكية، تسوية واضحة لمستحقاتك، وفريق دعم محلي حقيقي يرافقك في كل خطوة."
-                : "Technologie embarquée précise, gestion équitable des litiges, encaissements garantis et une équipe locale à votre écoute."}
+                ? "تنسيق تقني واضح للمهمات ومعلومات مستقرة لعرض المكافآت والتواصل مع فريق الدعم المحلي."
+                : "Coordination technique claire des missions, présentation des récompenses et assistance locale."}
             </p>
           </div>
           <div className="action-side">

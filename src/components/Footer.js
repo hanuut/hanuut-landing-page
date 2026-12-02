@@ -8,7 +8,6 @@ import {
   FaGooglePlay,
   FaWindows,
   FaEnvelope,
-  FaPhoneAlt,
   FaTruck,
   FaRoute,
   FaApple,
@@ -18,7 +17,7 @@ import {
 
 import logoAr from "../assets/logo_ar.webp";
 import logoEn from "../assets/logo_en.webp";
-import abridhLogo from "../assets/abridh_logo.webp";
+import abridWordmarkDark from "../assets/brand/abrid-wordmark-small-dark.png";
 import * as siteScope from "../config/siteScope";
 
 // --- STYLED COMPONENTS (No changes here) ---
@@ -44,7 +43,8 @@ const Container = styled.div`
 // --- GRID FIX: Update to 5 columns for the new Tawsila section ---
 const TopSection = styled.div`
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr; /* 5 columns */
+  grid-template-columns: ${(props) =>
+    props.$activeOnly ? "2fr 1fr 1fr" : "2fr 1fr 1fr 1fr 1fr"};
   gap: 2.5rem;
   @media (max-width: 1024px) {
     grid-template-columns: repeat(3, 1fr);
@@ -176,7 +176,7 @@ const Footer = () => {
     ? isArabic
       ? logoAr
       : logoEn
-    : abridhLogo;
+    : abridWordmarkDark;
 
   const links = {
     customerApp: process.env.REACT_APP_HANUUT_CUSTOMER_DOWNLOAD_LINK || "#",
@@ -185,7 +185,7 @@ const Footer = () => {
       process.env.REACT_APP_WINDOWS_MY_HANUUT_DOWNLOAD_LINK || "#",
     facebook: process.env.REACT_APP_FACBOOK_SOCIAL_MEDIA || "#",
     instagram: process.env.REACT_APP_INSTAGRAM_SOCIAL_MEDIA || "#",
-    email: "contact.hanuut@gmail.com",
+    email: "contact@hanuut.com",
     phone: "0557713440",
   };
 
@@ -196,7 +196,7 @@ const Footer = () => {
       key={`footer-${i18n.language}`}
     >
       <Container>
-        <TopSection>
+        <TopSection $activeOnly={!siteScope.ENABLE_LEGACY_ECOSYSTEM}>
           {/* Column 1: Main Info (No changes) */}
           <Column>
             <Link to="/">
@@ -215,9 +215,7 @@ const Footer = () => {
               <ContactItem>
                 <FaEnvelope /> {links.email}
               </ContactItem>
-              <ContactItem>
-                <FaPhoneAlt /> {links.phone}
-              </ContactItem>
+              <ContactItem>{`Rue Ahmed Ben Abderezzak, Arris centre`}</ContactItem>
             </div>
             <SocialRow>
               <SocialIcon href={links.facebook} target="_blank">
@@ -265,7 +263,7 @@ const Footer = () => {
                 <FaRoute size={14} /> {t("tawsila_btn_ride", "Télécharger l'application Abrid")}
               </StyledLink>
               <StyledLink to="/abridh/drive" $isArabic={isArabic}>
-                <FaCar size={14} /> {t("tawsila_btn_drive", "Devenir Capitaine Abridh")}
+                <FaCar size={14} /> {t("tawsila_btn_drive", isArabic ? "كن كابتن مع أبريذ" : "Devenir Capitaine Abrid")}
               </StyledLink>
               <ExternalLink
                 href={links.abridhApp}
