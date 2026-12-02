@@ -13,34 +13,30 @@
 
 # --- EDGE FUNCTIONS ---
 
-# 1. Short Username Links
 [[edge_functions]]
-  function = "bot-proxy"
-  path = "/@*"
+  function = "host-redirect"
+  path = "/*"
 
-# Long Shop Links (for the Redirect)
-[[edge_functions]]
-  function = "bot-proxy"
-  path = "/shop/*"
-
-# 2. Blog
-[[edge_functions]]
-  function = "bot-proxy"
-  path = "/blog/*"
-
-# 3. All Deep Links
-[[edge_functions]]
-  function = "bot-proxy"
-  path = "/deeplink/*"
-
-# 🔴 4. AURAS LAB Storefront & Product pages
-[[edge_functions]]
-  function = "bot-proxy"
-  path = "/aurasLab/*"
-
-[[edge_functions]]
-  function = "bot-proxy"
-  path = "/aurasLab"
+# Legacy bot-proxy edge routes are intentionally disabled for reversible scope hiding.
+# Restoration steps: docs/REVERSIBLE_HIDING_AND_RESTORATION.md
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/@*"
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/shop/*"
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/blog/*"
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/deeplink/*"
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/aurasLab/*"
+# [[edge_functions]]
+#   function = "bot-proxy"
+#   path = "/aurasLab"
 
 # --- ROUTING & HEADERS ---
 

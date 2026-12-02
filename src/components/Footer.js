@@ -18,6 +18,8 @@ import {
 
 import logoAr from "../assets/logo_ar.webp";
 import logoEn from "../assets/logo_en.webp";
+import abridhLogo from "../assets/abridh_logo.webp";
+import * as siteScope from "../config/siteScope";
 
 // --- STYLED COMPONENTS (No changes here) ---
 const FooterWrapper = styled.footer`
@@ -170,7 +172,11 @@ const SeoDirectoryLinks = styled.div`
 const Footer = () => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === "ar";
-  const currentLogo = isArabic ? logoAr : logoEn;
+  const currentLogo = siteScope.ENABLE_LEGACY_ECOSYSTEM
+    ? isArabic
+      ? logoAr
+      : logoEn
+    : abridhLogo;
 
   const links = {
     customerApp: process.env.REACT_APP_HANUUT_CUSTOMER_DOWNLOAD_LINK || "#",
@@ -194,7 +200,10 @@ const Footer = () => {
           {/* Column 1: Main Info (No changes) */}
           <Column>
             <Link to="/">
-              <LogoImage src={currentLogo} alt="Hanuut Logo" />
+              <LogoImage
+                src={currentLogo}
+                alt={siteScope.ENABLE_LEGACY_ECOSYSTEM ? "Hanuut Logo" : "Abrid Logo"}
+              />
             </Link>
             <div
               style={{
@@ -220,32 +229,33 @@ const Footer = () => {
             </SocialRow>
           </Column>
 
-          {/* Column 2: Customers */}
-          <Column>
-            <ColumnTitle>{t("footer.col_customers")}</ColumnTitle>
-            <LinkList>
-              <StyledLink to="/esuuq" $isArabic={isArabic}>
-                {t("nav_esuuq")}
-              </StyledLink>
-              <StyledLink to="/track" $isArabic={isArabic}>
-                <FaTruck size={14} /> {t("navTrack")}
-              </StyledLink>
-              <ExternalLink
-                href={links.customerApp}
-                target="_blank"
-                $isArabic={isArabic}
-              >
-                <FaGooglePlay size={14} /> eSUUQ (Android)
-              </ExternalLink>
-              <ExternalLink
-                href="https://apps.apple.com/dz/app/esuuq/id6752300426?l=fr-FR"
-                target="_blank"
-                $isArabic={isArabic}
-              >
-                <FaApple size={14} /> eSUUQ (iOS)
-              </ExternalLink>
-            </LinkList>
-          </Column>
+          {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+            <Column>
+              <ColumnTitle>{t("footer.col_customers")}</ColumnTitle>
+              <LinkList>
+                <StyledLink to="/esuuq" $isArabic={isArabic}>
+                  {t("nav_esuuq")}
+                </StyledLink>
+                <StyledLink to="/track" $isArabic={isArabic}>
+                  <FaTruck size={14} /> {t("navTrack")}
+                </StyledLink>
+                <ExternalLink
+                  href={links.customerApp}
+                  target="_blank"
+                  $isArabic={isArabic}
+                >
+                  <FaGooglePlay size={14} /> eSUUQ (Android)
+                </ExternalLink>
+                <ExternalLink
+                  href="https://apps.apple.com/dz/app/esuuq/id6752300426?l=fr-FR"
+                  target="_blank"
+                  $isArabic={isArabic}
+                >
+                  <FaApple size={14} /> eSUUQ (iOS)
+                </ExternalLink>
+              </LinkList>
+            </Column>
+          )}
 
           {/* Column 3: Abridh */}
           <Column>
@@ -274,47 +284,50 @@ const Footer = () => {
             </LinkList>
           </Column>
 
-          {/* Column 4: Partners */}
-          <Column>
-            <ColumnTitle>{t("footer.col_partners")}</ColumnTitle>
-            <LinkList>
-              <StyledLink to="/partners" $isArabic={isArabic}>
-                {t("footer.link_my_hanuut")}
-              </StyledLink>
-              <StyledLink to="/partners/onboarding" $isArabic={isArabic}>
-                {t("footer.link_join")}
-              </StyledLink>
-              <ExternalLink
-                href={links.partnerWindows}
-                target="_blank"
-                $isArabic={isArabic}
-              >
-                <FaWindows size={14} /> My Hanuut (Windows)
-              </ExternalLink>
-              <ExternalLink
-                href={process.env.REACT_APP_MY_HANUUT_DOWNLOAD_LINK_GOOGLE_PLAY}
-                target="_blank"
-                $isArabic={isArabic}
-              >
-                <FaGooglePlay size={14} /> My Hanuut (Android)
-              </ExternalLink>
-              <ExternalLink
-                href="https://apps.apple.com/us/app/my-hanuut/id6762234117"
-                target="_blank"
-                $isArabic={isArabic}
-              >
-                <FaApple size={14} /> My Hanuut (iOS)
-              </ExternalLink>
-            </LinkList>
-          </Column>
+          {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+            <Column>
+              <ColumnTitle>{t("footer.col_partners")}</ColumnTitle>
+              <LinkList>
+                <StyledLink to="/partners" $isArabic={isArabic}>
+                  {t("footer.link_my_hanuut")}
+                </StyledLink>
+                <StyledLink to="/partners/onboarding" $isArabic={isArabic}>
+                  {t("footer.link_join")}
+                </StyledLink>
+                <ExternalLink
+                  href={links.partnerWindows}
+                  target="_blank"
+                  $isArabic={isArabic}
+                >
+                  <FaWindows size={14} /> My Hanuut (Windows)
+                </ExternalLink>
+                <ExternalLink
+                  href={process.env.REACT_APP_MY_HANUUT_DOWNLOAD_LINK_GOOGLE_PLAY}
+                  target="_blank"
+                  $isArabic={isArabic}
+                >
+                  <FaGooglePlay size={14} /> My Hanuut (Android)
+                </ExternalLink>
+                <ExternalLink
+                  href="https://apps.apple.com/us/app/my-hanuut/id6762234117"
+                  target="_blank"
+                  $isArabic={isArabic}
+                >
+                  <FaApple size={14} /> My Hanuut (iOS)
+                </ExternalLink>
+              </LinkList>
+            </Column>
+          )}
 
           {/* Column 5: Legal & Support (Added Support Link) */}
           <Column>
             <ColumnTitle>{t("footer.col_legal")}</ColumnTitle>
             <LinkList>
-              <StyledLink to="/careers" $isArabic={isArabic}>
-                {t("footer.link_careers", "Careers / Recrutement")}
-              </StyledLink>
+              {siteScope.ENABLE_CAREERS && (
+                <StyledLink to="/careers" $isArabic={isArabic}>
+                  {t("footer.link_careers", "Careers / Recrutement")}
+                </StyledLink>
+              )}
               {/* <StyledLink to="/blog" $isArabic={isArabic}>{t("footer.link_blog")}</StyledLink> */}
               <StyledLink to="/support" $isArabic={isArabic}>
                 <FaQuestionCircle size={14} /> {t("support_title", "Support")}
@@ -325,29 +338,34 @@ const Footer = () => {
               <StyledLink to="/terms_and_conditions" $isArabic={isArabic}>
                 {t("footer.link_terms")}
               </StyledLink>
+              <StyledLink to="/delete_account" $isArabic={isArabic}>
+                {t("delete_account_title", "Supprimer mon compte")}
+              </StyledLink>
             </LinkList>
           </Column>
         </TopSection>
-        <SeoDirectoryLinks>
-          <span
-            style={{ color: "#fff", fontWeight: "bold", fontSize: "0.85rem" }}
-          >
-            {t("footer_explore")}:
-          </span>
-          <Link to="/explore/food/alger">
-            {t("restaurants")} {t("algiers")}
-          </Link>
-          <Link to="/explore/grocery/oran">
-            {t("supermarkets")} {t("oran")}
-          </Link>
-          <Link to="/explore/food/batna">
-            {t("restaurants")} {t("batna")}
-          </Link>
-          <Link to="/explore/grocery/bejaia">
-            {t("supermarkets")} {t("bejaia")}
-          </Link>
-          <Link to="/explore/global/alger">E-commerce {t("algiers")}</Link>
-        </SeoDirectoryLinks>
+        {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+          <SeoDirectoryLinks>
+            <span
+              style={{ color: "#fff", fontWeight: "bold", fontSize: "0.85rem" }}
+            >
+              {t("footer_explore")}:
+            </span>
+            <Link to="/explore/food/alger">
+              {t("restaurants")} {t("algiers")}
+            </Link>
+            <Link to="/explore/grocery/oran">
+              {t("supermarkets")} {t("oran")}
+            </Link>
+            <Link to="/explore/food/batna">
+              {t("restaurants")} {t("batna")}
+            </Link>
+            <Link to="/explore/grocery/bejaia">
+              {t("supermarkets")} {t("bejaia")}
+            </Link>
+            <Link to="/explore/global/alger">E-commerce {t("algiers")}</Link>
+          </SeoDirectoryLinks>
+        )}
 
         <BottomSection>
           <CopyrightText>{t("footer.copyright")}</CopyrightText>

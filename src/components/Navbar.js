@@ -21,6 +21,7 @@ import logoAr from "../assets/logo_ar.webp";
 import logoEn from "../assets/logo_en.webp";
 import abridhLogoAr from "../assets/abridh_logo.webp";
 import abridhLogoEn from "../assets/abridh_logo.webp";
+import * as siteScope from "../config/siteScope";
 
 // --- TOP NAVBAR CONTAINER (FROSTED GLASS) ---
 const Section = styled.section`
@@ -440,7 +441,7 @@ const Navbar = () => {
         <Navigation $isArabic={isArabic}>
           {/* BRAND / LOGO */}
           <BrandGroup>
-            {isAbridMode ? (
+            {!siteScope.ENABLE_LEGACY_ECOSYSTEM || isAbridMode ? (
               <AbridBrandLink to="/abridh" $isDark={isDarkBackground}>
                 <img src={abridLogo} alt="Abrid Logo" />
                 <span>{isArabic ? "أبـريـذ" : "Abrid"}</span>
@@ -467,17 +468,19 @@ const Navbar = () => {
               </TopNavLink>
 
               {/* CAREERS / RECRUITMENT LINK */}
-              <TopNavLink
-                to="/careers"
-                $isActive={isCareersMode}
-                $isAbridLink={false}
-                $isDark={isDarkBackground}
-              >
-                <FaBriefcase />
-                <span className="label-text">
-                  {t("navCareers", isArabic ? "انضم إلينا" : "Recrutement")}
-                </span>
-              </TopNavLink>
+              {siteScope.ENABLE_CAREERS && (
+                <TopNavLink
+                  to="/careers"
+                  $isActive={isCareersMode}
+                  $isAbridLink={false}
+                  $isDark={isDarkBackground}
+                >
+                  <FaBriefcase />
+                  <span className="label-text">
+                    {t("navCareers", isArabic ? "انضم إلينا" : "Recrutement")}
+                  </span>
+                </TopNavLink>
+              )}
             </DirectNavLinks>
           </BrandGroup>
 
@@ -530,7 +533,13 @@ const Navbar = () => {
                 <h3>
                   {t(
                     "ecosystem_title",
-                    isArabic ? "منظومة حانووت" : "Écosystème Hanuut",
+                    isArabic
+                      ? siteScope.ENABLE_LEGACY_ECOSYSTEM
+                        ? "منظومة حانووت"
+                        : "منظومة أبريذ"
+                      : siteScope.ENABLE_LEGACY_ECOSYSTEM
+                        ? "Écosystème Hanuut"
+                        : "Menu Abrid",
                   )}
                 </h3>
                 <DrawerClose
@@ -554,53 +563,59 @@ const Navbar = () => {
                   <span>{t("nav_abridh_brand", "Abrid (Mobilité)")}</span>
                 </DrawerItem>
 
-                <DrawerItem
-                  to="/careers"
-                  $isArabic={isArabic}
-                  $isDark={isDarkBackground}
-                  onClick={() => setIsDrawerOpen(false)}
-                >
-                  <span className="icon-wrap">
-                    <FaBriefcase />
-                  </span>
-                  <span>{t("navCareers", "Recrutement / Carrières")}</span>
-                </DrawerItem>
+                {siteScope.ENABLE_CAREERS && (
+                  <DrawerItem
+                    to="/careers"
+                    $isArabic={isArabic}
+                    $isDark={isDarkBackground}
+                    onClick={() => setIsDrawerOpen(false)}
+                  >
+                    <span className="icon-wrap">
+                      <FaBriefcase />
+                    </span>
+                    <span>{t("navCareers", "Recrutement / Carrières")}</span>
+                  </DrawerItem>
+                )}
 
-                <DrawerItem
-                  to="/esuuq"
-                  $isArabic={isArabic}
-                  $isDark={isDarkBackground}
-                  onClick={() => setIsDrawerOpen(false)}
-                >
-                  <span className="icon-wrap">
-                    <FaShoppingBag />
-                  </span>
-                  <span>{t("nav_esuuq", "eSUUQ (Marketplace)")}</span>
-                </DrawerItem>
+                {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+                  <>
+                    <DrawerItem
+                      to="/esuuq"
+                      $isArabic={isArabic}
+                      $isDark={isDarkBackground}
+                      onClick={() => setIsDrawerOpen(false)}
+                    >
+                      <span className="icon-wrap">
+                        <FaShoppingBag />
+                      </span>
+                      <span>{t("nav_esuuq", "eSUUQ (Marketplace)")}</span>
+                    </DrawerItem>
 
-                <DrawerItem
-                  to="/partners"
-                  $isArabic={isArabic}
-                  $isDark={isDarkBackground}
-                  onClick={() => setIsDrawerOpen(false)}
-                >
-                  <span className="icon-wrap">
-                    <FaStore />
-                  </span>
-                  <span>{t("navPartners", "My Hanuut (Commerçants)")}</span>
-                </DrawerItem>
+                    <DrawerItem
+                      to="/partners"
+                      $isArabic={isArabic}
+                      $isDark={isDarkBackground}
+                      onClick={() => setIsDrawerOpen(false)}
+                    >
+                      <span className="icon-wrap">
+                        <FaStore />
+                      </span>
+                      <span>{t("navPartners", "My Hanuut (Commerçants)")}</span>
+                    </DrawerItem>
 
-                <DrawerItem
-                  to="/track"
-                  $isArabic={isArabic}
-                  $isDark={isDarkBackground}
-                  onClick={() => setIsDrawerOpen(false)}
-                >
-                  <span className="icon-wrap">
-                    <FaTruck />
-                  </span>
-                  <span>{t("navTrack", "Suivi de Commande")}</span>
-                </DrawerItem>
+                    <DrawerItem
+                      to="/track"
+                      $isArabic={isArabic}
+                      $isDark={isDarkBackground}
+                      onClick={() => setIsDrawerOpen(false)}
+                    >
+                      <span className="icon-wrap">
+                        <FaTruck />
+                      </span>
+                      <span>{t("navTrack", "Suivi de Commande")}</span>
+                    </DrawerItem>
+                  </>
+                )}
 
                 <DrawerItem
                   to="/support"
