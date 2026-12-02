@@ -1,4 +1,9 @@
 export default async (request, context) => {
+  const ENABLE_BOT_PROXY = false;
+  if (!ENABLE_BOT_PROXY) {
+    return context.next();
+  }
+
   const userAgent = request.headers.get("user-agent") || "";
   const url = new URL(request.url);
   const path = url.pathname;

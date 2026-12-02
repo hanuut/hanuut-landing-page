@@ -10,6 +10,7 @@ import { light } from "./config/Themes";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import MinimalFooter from "./components/MinimalFooter";
+import * as siteScope from "./config/siteScope";
 
 const App = () => {
   const { i18n } = useTranslation();
@@ -50,7 +51,11 @@ const App = () => {
       <ThemeProvider theme={light}>
         <Navbar />
         <CustomRouter />
-        {isShopPage ? <MinimalFooter /> : <Footer />}
+        {siteScope.ENABLE_LEGACY_ECOSYSTEM && isShopPage ? (
+          <MinimalFooter />
+        ) : (
+          <Footer />
+        )}
       </ThemeProvider>
     </div>
   );

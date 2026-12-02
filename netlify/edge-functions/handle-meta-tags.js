@@ -4,6 +4,9 @@ const buildJsonLdBlock = (schema) => {
   return `<script type="application/ld+json">${json}</script>`;
 };
 
+const ENABLE_LEGACY_ECOSYSTEM_META = false;
+const ENABLE_CAREERS_META = false;
+
 // Careers Metadata Dictionary for Edge Rendering
 const CAREERS_ROLES_META = {
   "senior-mobile-systems-engineer": {
@@ -25,16 +28,16 @@ export default async (request, context) => {
   const path = url.pathname;
 
   let metaData = {
-    title: "Hanuut | The Digital Ecosystem for E-commerce & Mobility",
+    title: "Abrid | Mobilité Quotidienne en Toute Sérénité",
     description:
-      "Hanuut connects shops, customers, and drivers in Algeria. Shop local, manage your business, or drive with us.",
-    image: `${url.origin}/logoPic.png`,
-    url: url.href,
+      "Découvrez Abrid à Béjaïa : transport quotidien simple, sûr et accessible.",
+    image: `${url.origin}/static/abridh.png`,
+    url: "https://abridh.hanuut.com",
     jsonLdBlock: "",
   };
 
   // --- CAREERS ROUTES (Main hub & specific job slugs) ---
-  if (path.startsWith("/careers")) {
+  if (ENABLE_CAREERS_META && path.startsWith("/careers")) {
     const slug = path.split("/careers/")[1]?.replace(/\/$/, "");
 
     if (slug && CAREERS_ROLES_META[slug]) {
@@ -92,14 +95,14 @@ export default async (request, context) => {
   }
   
   // --- AURAS LAB storefront ---
-  else if (path === "/aurasLab" || path === "/aurasLab/") {
+  else if (ENABLE_LEGACY_ECOSYSTEM_META && (path === "/aurasLab" || path === "/aurasLab/")) {
     metaData.title = "AURAS LAB | Custom Print-On-Demand Streetwear in Algeria";
     metaData.description =
       "Design your own hoodies, tees, totes and more. Upload your artwork, customize it live, and we print and ship anywhere in Algeria.";
     metaData.image = `${url.origin}/static/auras-lab.png`;
   }
   // --- AURAS LAB individual product pages ---
-  else if (path.startsWith("/aurasLab/")) {
+  else if (ENABLE_LEGACY_ECOSYSTEM_META && path.startsWith("/aurasLab/")) {
     const sku = path.split("/aurasLab/")[1]?.replace(/\/$/, "");
     if (sku && sku !== "studio" && sku !== "collab") {
       try {
@@ -151,7 +154,7 @@ export default async (request, context) => {
   const adPattern = new URLPattern({ pathname: "/deeplink/ad/:adId" });
   const adMatch = adPattern.exec(url);
 
-  if (adMatch) {
+  if (ENABLE_LEGACY_ECOSYSTEM_META && adMatch) {
     const adId = adMatch.pathname.groups.adId;
     const API_URL = "https://api.hanuut.com";
     try {
@@ -207,5 +210,8 @@ export const config = {
     "/static/*",
     "/assets/*",
     "/.well-known/*",
+    "/applink/*",
+    "/applink.html",
+    "/assetlinks.json",
   ],
 };

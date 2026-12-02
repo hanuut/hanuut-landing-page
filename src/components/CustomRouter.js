@@ -4,6 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import PropTypes from "prop-types";
 import OnboardingWizard from "../modules/Partners/components/Onboarding/OnboardingWizard";
 import Loader from "./Loader";
+import * as siteScope from "../config/siteScope";
 
 // Direct imports for frequently accessed pages (MUST be at the top)
 import HomePage from "../modules/HomePage";
@@ -107,7 +108,17 @@ const CustomRouter = ({ appConfig, location }) => {
       <Route
         key="deeplink-ad-special"
         path="/deeplink/ad/:adId"
-        element={<MarketplaceAdRedirectPage appConfig={appConfig} />}
+        element={
+          siteScope.ENABLE_LEGACY_ECOSYSTEM ? (
+            <MarketplaceAdRedirectPage appConfig={appConfig} />
+          ) : (
+            <DeepLinkRedirect
+              {...deepLinkConfig}
+              finalPath=""
+              showUI
+            />
+          )
+        }
       />
     );
 
@@ -126,25 +137,44 @@ const CustomRouter = ({ appConfig, location }) => {
           {deepLinkRoutes}
 
           {/* Main routes */}
-          <Route path="/" element={<HomePage />} />
-          <Route path="/esuuq" element={<EsuuqPage />} />
-          <Route path="/explore/:domain/:wilaya" element={<LocationDirectory />} />
-          <Route path="/payment/process" element={<PaymentProcessingPage />} />
-          <Route path="/payment/result" element={<PaymentResultPage />} />
-          <Route path="/payment/return" element={<PaymentReturnPage />} />
+          <Route
+            path="/"
+            element={
+              siteScope.ENABLE_LEGACY_ECOSYSTEM ? (
+                <HomePage />
+              ) : (
+                <TawsilaLanding />
+              )
+            }
+          />
 
-          {/* Content pages */}
-          <Route path="/partners" element={<PartnersPage />} />
-          <Route path="/myHanuut" element={<PartnersPage />} />
-          <Route path="/my-hanuut-guide" element={<MyHanuutGuide />} />
-          <Route path="/links" element={<LinksPage />} />
-          <Route path="/partners/onboarding" element={<OnboardingWizard />} />
-          <Route path="/restaurant" element={<RestaurantPage />} />
-          <Route path="/epicerie" element={<EpiceriePage />} />
-          <Route path="/boutique" element={<BoutiquePage />} />
+          {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+            <>
+              <Route path="/esuuq" element={<EsuuqPage />} />
+              <Route
+                path="/explore/:domain/:wilaya"
+                element={<LocationDirectory />}
+              />
+              <Route path="/payment/process" element={<PaymentProcessingPage />} />
+              <Route path="/payment/result" element={<PaymentResultPage />} />
+              <Route path="/payment/return" element={<PaymentReturnPage />} />
+
+              {/* Content pages */}
+              <Route path="/partners" element={<PartnersPage />} />
+              <Route path="/myHanuut" element={<PartnersPage />} />
+              <Route path="/my-hanuut-guide" element={<MyHanuutGuide />} />
+              <Route path="/links" element={<LinksPage />} />
+              <Route path="/partners/onboarding" element={<OnboardingWizard />} />
+              <Route path="/restaurant" element={<RestaurantPage />} />
+              <Route path="/epicerie" element={<EpiceriePage />} />
+              <Route path="/boutique" element={<BoutiquePage />} />
+            </>
+          )}
+
           <Route path="/abridh" element={<TawsilaLanding />} />
           <Route path="/abrid" element={<TawsilaLanding />} />
           <Route path="/abridh/drive" element={<DriverOnboarding />} />
+          <Route path="/abrid/drive" element={<DriverOnboarding />} />
           <Route path="/@abridh/drive" element={<DriverOnboarding />} />
 
           {/* Legal pages */}
@@ -156,52 +186,81 @@ const CustomRouter = ({ appConfig, location }) => {
           />
           <Route path="/delete_account" element={<DeleteAccountPage />} />
 
-          <Route path="/blog" element={<BlogListPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/product/:productId" element={<ProductPage />} />
+          {siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+            <>
+              <Route path="/blog" element={<BlogListPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/product/:productId" element={<ProductPage />} />
+              <Route path="/shop/:username" element={<ShopRedirector />} />
+              <Route path="/track" element={<TrackingPage />} />
+              <Route path="/track/:phone/:orderId" element={<TrackingPage />} />
 
-          <Route path="/shop/:username" element={<ShopRedirector />} />
+              {/* Legacy redirects */}
+              <Route
+                path="/app/*"
+                element={<Navigate to="/deeplink/*" replace />}
+              />
+              <Route
+                path="/:username/category/:categoryId"
+                element={<ShopCategoryPage />}
+              />
 
-          <Route path="/track" element={<TrackingPage />} />
-          <Route path="/track/:phone/:orderId" element={<TrackingPage />} />
+              {/* CANONICAL routes */}
+              <Route path="/:username" element={<ShopPageWithUsername />} />
+              <Route path="/:username/links" element={<ShopPageWithUsername />} />
 
-          {/* Legacy redirects */}
-          <Route
-            path="/app/*"
-            element={<Navigate to="/deeplink/*" replace />}
-          />
-          <Route
-            path="/:username/category/:categoryId"
-            element={<ShopCategoryPage />}
-          />
+              {/* AURAS LAB MARKETING & STUDIO ROUTES */}
+              <Route path="/aurasLab" element={<AurasLabLandingPage />} />
+              <Route path="/@aurasLab" element={<Navigate to="/aurasLab" replace />} />
+              <Route path="/aurasLab/studio" element={<ShopPageWithUsername />} />
+              <Route path="/@aurasLab/studio" element={<ShopPageWithUsername />} />
+              <Route path="/aurasLab/studio/:ProductSku" element={<ShopPageWithUsername />} />
+              <Route path="/@aurasLab/studio/:ProductSku" element={<ShopPageWithUsername />} />
+              <Route path="/aurasLab/collab" element={<ShopPageWithUsername />} />
+              <Route path="/@aurasLab/collab" element={<ShopPageWithUsername />} />
+              <Route path="/aurasLab/collection/:DiscoveryGroup" element={<ShopPageWithUsername />} />
+              <Route path="/@aurasLab/collection/:DiscoveryGroup" element={<ShopPageWithUsername />} />
+              <Route path="/aurasLab/:ProductSku" element={<AurasLabProductPage />} />
+              <Route path="/@aurasLab/:ProductSku" element={<AurasLabProductPage />} />
+            </>
+          )}
 
-          {/* CANONICAL routes */}
-          <Route path="/:username" element={<ShopPageWithUsername />} />
-          <Route path="/:username/links" element={<ShopPageWithUsername />} />
+          {siteScope.ENABLE_CAREERS && (
+            <>
+              <Route path="/careers" element={<CareersPage />} />
+              <Route path="/careers/:slug" element={<JobDetailPage />} />
+            </>
+          )}
 
-          {/* 🔴 AURAS LAB MARKETING & STUDIO ROUTES */}
-          <Route path="/aurasLab" element={<AurasLabLandingPage />} />
-          <Route path="/@aurasLab" element={<Navigate to="/aurasLab" replace />} />
-
-          <Route path="/aurasLab/studio" element={<ShopPageWithUsername />} />
-          <Route path="/@aurasLab/studio" element={<ShopPageWithUsername />} />
-
-          <Route path="/aurasLab/studio/:ProductSku" element={<ShopPageWithUsername />} />
-          <Route path="/@aurasLab/studio/:ProductSku" element={<ShopPageWithUsername />} />
-
-          <Route path="/aurasLab/collab" element={<ShopPageWithUsername />} />
-          <Route path="/@aurasLab/collab" element={<ShopPageWithUsername />} />
-
-          <Route path="/aurasLab/collection/:DiscoveryGroup" element={<ShopPageWithUsername />} />
-          <Route path="/@aurasLab/collection/:DiscoveryGroup" element={<ShopPageWithUsername />} />
-
-          {/* Individual product landing (PDP) for ad traffic */}
-          <Route path="/aurasLab/:ProductSku" element={<AurasLabProductPage />} />
-          <Route path="/@aurasLab/:ProductSku" element={<AurasLabProductPage />} />
-
-          {/* Careers Routes */}
-          <Route path="/careers" element={<CareersPage />} />
-          <Route path="/careers/:slug" element={<JobDetailPage />} />
+          {!siteScope.ENABLE_LEGACY_ECOSYSTEM && (
+            <>
+              <Route path="/esuuq" element={<Navigate to="/" replace />} />
+              <Route path="/explore/*" element={<Navigate to="/" replace />} />
+              <Route path="/payment/*" element={<Navigate to="/" replace />} />
+              <Route path="/partners/*" element={<Navigate to="/" replace />} />
+              <Route path="/myHanuut" element={<Navigate to="/" replace />} />
+              <Route path="/my-hanuut-guide" element={<Navigate to="/" replace />} />
+              <Route path="/links" element={<Navigate to="/" replace />} />
+              <Route path="/restaurant" element={<Navigate to="/" replace />} />
+              <Route path="/epicerie" element={<Navigate to="/" replace />} />
+              <Route path="/boutique" element={<Navigate to="/" replace />} />
+              <Route path="/partners" element={<Navigate to="/" replace />} />
+              <Route path="/blog/*" element={<Navigate to="/" replace />} />
+              <Route path="/product/*" element={<Navigate to="/" replace />} />
+              <Route path="/shop/*" element={<Navigate to="/" replace />} />
+              <Route path="/track" element={<Navigate to="/" replace />} />
+              <Route path="/track/*" element={<Navigate to="/" replace />} />
+              <Route path="/aurasLab/*" element={<Navigate to="/" replace />} />
+              <Route path="/@aurasLab/*" element={<Navigate to="/" replace />} />
+              <Route path="/:username*" element={<Navigate to="/" replace />} />
+            </>
+          )}
+          {!siteScope.ENABLE_CAREERS && (
+            <>
+              <Route path="/careers" element={<Navigate to="/" replace />} />
+              <Route path="/careers/:slug" element={<Navigate to="/" replace />} />
+            </>
+          )}
 
           {/* Catch all route */}
           <Route path="*" element={<NotFoundPage />} />
