@@ -28,10 +28,10 @@ export default async (request, context) => {
   const path = url.pathname;
 
   let metaData = {
-    title: "Abrid | Mobilité Quotidienne en Toute Sérénité",
+    title: "Abrid | Abridh | Mobilité Quotidienne",
     description:
-      "Découvrez Abrid à Béjaïa : transport quotidien simple, sûr et accessible.",
-    image: `${url.origin}/static/abridh.png`,
+      "Découvrez Abrid à Béjaïa : une plateforme digitale de coordination de missions contre récompense.",
+    image: `${url.origin}/logoPic.png`,
     url: "https://abridh.hanuut.com",
     jsonLdBlock: "",
   };

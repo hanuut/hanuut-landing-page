@@ -256,7 +256,7 @@ const SupportPage = () => {
 
   return (
     <PageWrapper $isArabic={isArabic}>
-      <Seo title={`${t("support_title")} | Hanuut`} description={t("support_subtitle")} url="https://hanuut.com/support" />
+      <Seo title={`${t("support_title")} | Abrid`} description={t("support_subtitle")} url="https://hanuut.com/support" />
 
       <Container
         initial={{ opacity: 0, y: 30 }}
@@ -266,9 +266,9 @@ const SupportPage = () => {
         <InfoSidebar $isArabic={isArabic}>
           <SidebarTitle>{t("support_title")}</SidebarTitle>
           <SidebarText>{t("support_subtitle")}</SidebarText>
-          <EmailCard href="mailto:contact.hanuut@gmail.com" $isArabic={isArabic}>
+          <EmailCard href="mailto:contact@hanuut.com" $isArabic={isArabic}>
             <FaEnvelope />
-            <span>contact.hanuut@gmail.com</span>
+            <span>contact@hanuut.com</span>
           </EmailCard>
         </InfoSidebar>
 

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { useTranslation } from "react-i18next";
+import Seo from "../components/Seo";
 
 const Section = styled.section`
   min-height: ${(props) => `calc(100vh - ${props.theme.navHeight})`};
@@ -9,28 +10,21 @@ const Section = styled.section`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  @media (max-width: 768px) {
-    min-height: 100vh;
-  }
+  padding: 3rem 0;
 `;
+
 const Container = styled.div`
   direction: ${(props) => (props.isArabic ? "rtl" : "ltr")};
   display: flex;
   flex-direction: column;
   align-items: center;
-  @media (min-width: 768px) {
-    width: 90%;
-  }
+  width: 90%;
 `;
 
 const Title = styled.h1`
   font-size: ${(props) => props.theme.fontLargest};
   margin-bottom: 20px;
   text-align: center;
-
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontxxxl};
-  }
 `;
 
 const Form = styled.form`
@@ -54,9 +48,6 @@ const InputWrapper = styled.div`
 const Label = styled.label`
   font-size: ${(props) => props.theme.fontlg};
   margin-bottom: 5px;
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontmd};
-  }
 `;
 
 const Input = styled.input`
@@ -64,11 +55,6 @@ const Input = styled.input`
   border-radius: 5px;
   border: 1px solid #ccc;
   font-size: ${(props) => props.theme.fontxl};
-
-  &:focus {
-    outline: none;
-    border-color: ${(props) => props.theme.primaryColor};
-  }
 `;
 
 const Select = styled.select`
@@ -76,36 +62,24 @@ const Select = styled.select`
   border-radius: 5px;
   border: 1px solid #ccc;
   font-size: ${(props) => props.theme.fontlg};
-
-  &:focus {
-    outline: none;
-    border-color: ${(props) => props.theme.primaryColor};
-  }
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontmd};
-  }
-`;
-
-const Option = styled.option`
-  font-size: ${(props) => props.theme.fontlg};
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontmd};
-  }
 `;
 
 const TextArea = styled.textarea`
   padding: 10px;
   border-radius: 5px;
   border: 1px solid #ccc;
-  font-size: ${(props) => props.theme.fontlg};
+  font-size: ${(props) => props.theme.fontxl};
+`;
 
-  &:focus {
-    outline: none;
-    border-color: ${(props) => props.theme.primaryColor};
-  }
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontmd};
-  }
+const Choice = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+`;
+
+const Checkbox = styled.input`
+  margin: 0;
 `;
 
 const Button = styled.button`
@@ -117,69 +91,84 @@ const Button = styled.button`
   padding: ${(props) => props.theme.actionButtonPadding};
   font-size: ${(props) => props.theme.fontxl};
   cursor: pointer;
-  transition: all 0.5s ease;
-  &.submitting {
-    background-color: #eee;
-  }
-  &:hover {
-    transform: scale(1.03);
-  }
-
-  @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontlg};
-    padding: ${(props) => props.theme.actionButtonPaddingMobile};
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
 `;
 
-const Message = styled.p`
-  font-size: ${(props) => props.theme.fontlg};
-  margin-top: 20px;
+const Banner = styled.div`
+  width: 100%;
+  max-width: 40%;
+  box-sizing: border-box;
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
   text-align: center;
+  font-weight: 700;
+  background: ${(props) => (props.$error ? "#fde8e8" : "#e7f7ef")};
+  color: ${(props) => (props.$error ? "#9f1d1d" : "#16683f")};
+  border: 1px solid ${(props) => (props.$error ? "#efb3b3" : "#9ed8bc")};
   @media (max-width: 768px) {
-    font-size: ${(props) => props.theme.fontmd};
-    padding: 20px;
+    max-width: 90%;
   }
 `;
-const Checkbox = styled.input`
-  margin: 0 10px;
+
+const Disclosure = styled.div`
+  width: 100%;
+  max-width: 40%;
+  margin: 20px 0;
+  padding: 16px 18px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  line-height: 1.6;
+  direction: ${(props) => (props.isArabic ? "rtl" : "ltr")};
+  @media (max-width: 768px) {
+    max-width: 90%;
+  }
 `;
 
 const DeleteAccountPage = () => {
   const { t, i18n } = useTranslation();
+  const isArabic = i18n.language === "ar";
   const [fullName, setFullName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [password, setPassword] = useState("");
   const [reason, setReason] = useState("");
   const [reasonDescription, setReasonDescription] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleteDataOnly, setDeleteDataOnly] = useState(false);
   const [deleteAccountWithData, setDeleteAccountWithData] = useState(false);
-
-  const handleReasonChange = (event) => {
-    setReason(event.target.value);
-    setReasonDescription("");
-  };
-
-  const handleReasonDescriptionChange = (event) => {
-    setReasonDescription(event.target.value);
-  };
+  const [submitStatus, setSubmitStatus] = useState("idle");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setSubmitStatus("idle");
+
+    if (!fullName.trim() || !phoneNumber.trim()) {
+      setSubmitStatus("validation");
+      return;
+    }
+    if (!deleteDataOnly && !deleteAccountWithData) {
+      setSubmitStatus("validation");
+      return;
+    }
+
     setIsSubmitting(true);
     const data = {
-      fullName,
-      phoneNumber,
-      password,
+      fullName: fullName.trim(),
+      phoneNumber: phoneNumber.trim(),
+      // DEC-025: never collect passwords. BE-LOCK-01 compatibility placeholder
+      // until the backend makes password optional.
+      password: "NOT_COLLECTED_PER_DEC025",
       reason,
       reasonDescription,
       deleteDataOnly,
       deleteAccountWithData,
     };
-    //const testUrl = process.env.REACT_APP_API_TEST_URL;
     const prodUrl = process.env.REACT_APP_API_PROD_URL;
+
     try {
-      const response = await fetch(prodUrl + "/deleteRequest", {
+      const response = await fetch(`${prodUrl}/deleteRequest`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -188,17 +177,51 @@ const DeleteAccountPage = () => {
         body: JSON.stringify(data),
       });
 
-      setIsSubmitting(false);
+      if (!response.ok) {
+        throw new Error("Delete request failed");
+      }
+
+      setSubmitStatus("success");
+      setFullName("");
+      setPhoneNumber("");
+      setReason("");
+      setReasonDescription("");
+      setDeleteDataOnly(false);
+      setDeleteAccountWithData(false);
     } catch (error) {
-      console.error("Error sending request:", error);
+      console.error("Error sending account deletion request:", error);
+      setSubmitStatus("error");
+    } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
     <Section>
-      <Container isArabic={i18n.language === "ar"}>
+      <Seo
+        title={`${t("detleteAccountTitle")} | Abrid`}
+        description={t("delete_account_seo_description")}
+        url="https://hanuut.com/delete_account"
+      />
+      <Container isArabic={isArabic}>
         <Title>{t("detleteAccountTitle")}</Title>
+
+        {submitStatus === "success" && (
+          <Banner>{t("delete_account_success")}</Banner>
+        )}
+        {submitStatus === "error" && (
+          <Banner $error>{t("delete_account_error")}</Banner>
+        )}
+        {submitStatus === "validation" && (
+          <Banner $error>{t("delete_account_validation")}</Banner>
+        )}
+
+        <Disclosure isArabic={isArabic}>
+          <strong>{t("delete_account_disclosure_title")}</strong>
+          <p>{t("delete_account_disclosure_data")}</p>
+          <p>{t("delete_account_disclosure_retention")}</p>
+        </Disclosure>
+
         <Form onSubmit={handleSubmit}>
           <InputWrapper>
             <Label htmlFor="fullName">{t("deleteAccountFullName")}</Label>
@@ -218,73 +241,62 @@ const DeleteAccountPage = () => {
               value={phoneNumber}
               onChange={(event) => setPhoneNumber(event.target.value)}
               required
-            />
-          </InputWrapper>
-          <InputWrapper>
-            <Label htmlFor="password">{t("deleteAccountPassword")}</Label>
-            <Input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
+              dir="ltr"
             />
           </InputWrapper>
           <InputWrapper>
             <Label htmlFor="reason">{t("deleteAccountReason")}</Label>
-            <Select id="reason" value={reason} onChange={handleReasonChange}>
-              <Option value="" disabled>
-                {t("deleteAccountReasonHeader")}
-              </Option>
-              <Option value="No longer need the account">
-                {t("reasonNoLongerNeedAccount")}
-              </Option>
-              <Option value="Privacy concerns">{t("reasonPrivacy")}</Option>
-              <Option value="Not satisfied with the service">
-                {t("deleteAccountNotSatisfied")}
-              </Option>{" "}
-              <Option value="Other">{t("deleteAccountreasonOther")}</Option>
+            <Select
+              id="reason"
+              value={reason}
+              onChange={(event) => {
+                setReason(event.target.value);
+                setReasonDescription("");
+              }}
+            >
+              <option value="" disabled>{t("deleteAccountReasonHeader")}</option>
+              <option value="No longer need the account">{t("reasonNoLongerNeedAccount")}</option>
+              <option value="Privacy concerns">{t("reasonPrivacy")}</option>
+              <option value="Not satisfied with the service">{t("deleteAccountNotSatisfied")}</option>
+              <option value="Other">{t("deleteAccountreasonOther")}</option>
             </Select>
           </InputWrapper>
           {reason === "Other" && (
             <InputWrapper>
-              <Label htmlFor="reasonDescription">
-                {t("deleteAccountOtherReasonsDescription")}
-              </Label>
+              <Label htmlFor="reasonDescription">{t("deleteAccountOtherReasonsDescription")}</Label>
               <TextArea
                 id="reasonDescription"
                 value={reasonDescription}
-                onChange={handleReasonDescriptionChange}
+                onChange={(event) => setReasonDescription(event.target.value)}
               />
             </InputWrapper>
           )}
-          <Label>
+          <Choice>
             <Checkbox
               type="checkbox"
               checked={deleteDataOnly}
-              onChange={(event) => setDeleteDataOnly(event.target.checked)}
+              onChange={(event) => {
+                setDeleteDataOnly(event.target.checked);
+                if (event.target.checked) setDeleteAccountWithData(false);
+              }}
             />
             {t("deleteDataOnly")}
-          </Label>
-          <Label>
+          </Choice>
+          <Choice>
             <Checkbox
               type="checkbox"
               checked={deleteAccountWithData}
-              onChange={(event) =>
-                setDeleteAccountWithData(event.target.checked)
-              }
+              onChange={(event) => {
+                setDeleteAccountWithData(event.target.checked);
+                if (event.target.checked) setDeleteDataOnly(false);
+              }}
             />
             {t("deleteAccountWithData")}
-          </Label>
-          <Button
-            type="submit"
-            className={isSubmitting ? "submitting" : ""}
-            disabled={isSubmitting}
-          >
+          </Choice>
+          <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? t("buttonIsSubmitting") : t("buttonSubmit")}
           </Button>
         </Form>
-        <Message>{t("deleteAccountMessage")}</Message>
       </Container>
     </Section>
   );

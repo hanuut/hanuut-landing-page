@@ -320,7 +320,7 @@ const DriverOnboarding = () => {
         return (
           <>
             <StepTitle>
-              {isArabic ? "انضم ككابتن مع أبريذ" : "Devenir Capitaine Abridh"}
+              {isArabic ? "انضم ككابتن مع أبريذ" : "Devenir Capitaine Abrid"}
             </StepTitle>
             <StepSubtitle>
               {isArabic
@@ -526,7 +526,7 @@ const DriverOnboarding = () => {
         title={`${t("abrid_btn_captain", "Devenir Capitaine")} | Abrid`}
         description={t(
           "abrid_hero_sub",
-          "Rejoignez la communauté des Capitaines Abridh. Partagez vos trajets du quotidien."
+          "Renseignez votre candidature pour coordonner des missions contre récompense avec Abrid."
         )}
         url="https://hanuut.com/abridh/drive"
       />

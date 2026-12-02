@@ -19,8 +19,8 @@ import LanguagesDropDown from "./LanguagesDropDown";
 import Logo from "./Logo";
 import logoAr from "../assets/logo_ar.webp";
 import logoEn from "../assets/logo_en.webp";
-import abridhLogoAr from "../assets/abridh_logo.webp";
-import abridhLogoEn from "../assets/abridh_logo.webp";
+import abridWordmarkLight from "../assets/brand/abrid-wordmark-small-light.png";
+import abridWordmarkDark from "../assets/brand/abrid-wordmark-small-dark.png";
 import * as siteScope from "../config/siteScope";
 
 // --- TOP NAVBAR CONTAINER (FROSTED GLASS) ---
@@ -382,7 +382,9 @@ const Navbar = () => {
   const path = location.pathname;
   const isArabic = i18n.language === "ar";
 
-  const isAbridMode = path.startsWith("/abrid");
+  const isAbridMode =
+    path.startsWith("/abrid") ||
+    (!siteScope.ENABLE_LEGACY_ECOSYSTEM && path === "/");
   const isCareersMode = path.startsWith("/careers");
 
   // Shop / Studio Mode Hide Guard
@@ -430,7 +432,9 @@ const Navbar = () => {
   })();
 
   const currentLogo = isArabic ? logoAr : logoEn;
-  const abridLogo = isArabic ? abridhLogoAr : abridhLogoEn;
+  const abridLogo = isDarkBackground
+    ? abridWordmarkDark
+    : abridWordmarkLight;
   const navTextColor = isDarkBackground ? "#FFFFFF" : "#0F172A";
 
   if (isShopMode) return null;
@@ -442,9 +446,12 @@ const Navbar = () => {
           {/* BRAND / LOGO */}
           <BrandGroup>
             {!siteScope.ENABLE_LEGACY_ECOSYSTEM || isAbridMode ? (
-              <AbridBrandLink to="/abridh" $isDark={isDarkBackground}>
+              <AbridBrandLink
+                to={!siteScope.ENABLE_LEGACY_ECOSYSTEM ? "/" : "/abridh"}
+                $isDark={isDarkBackground}
+              >
                 <img src={abridLogo} alt="Abrid Logo" />
-                <span>{isArabic ? "أبـريـذ" : "Abrid"}</span>
+                <span>{isArabic ? "أبريذ" : "Abrid"}</span>
               </AbridBrandLink>
             ) : (
               <Link to="/">
